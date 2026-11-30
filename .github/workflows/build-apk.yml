@@ -31,7 +31,7 @@ jobs:
       - name: Extract project
         run: |
           mkdir app
-          unzip -q telegram-full-part1-fixed.zip -d app
+          unzip -q telegram-full-part1.zip -d app
           unzip -oq telegram-full-part2.zip -d app
           test -f app/package.json
           test -d app/src
