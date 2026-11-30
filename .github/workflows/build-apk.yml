@@ -31,8 +31,10 @@ jobs:
       - name: Extract project
         run: |
           mkdir app
-          unzip -q telegram-platform-part1.zip -d app
-          unzip -q telegram-platform-part2.zip -d app
+          unzip -q telegram-full-part1.zip -d app
+          unzip -oq telegram-full-part2.zip -d app
+          test -f app/package.json
+          test -d app/src
 
       - name: Install dependencies
         working-directory: app
@@ -43,11 +45,6 @@ jobs:
         run: |
           npm install @capacitor/core @capacitor/android
           npm install --save-dev @capacitor/cli
-
-      - name: Configure app
-        working-directory: app
-        run: |
-          echo '{"appId":"com.kartoshka.aiapp","appName":"AI Studio App","webDir":"dist"}' > capacitor.config.json
 
       - name: Build web app
         working-directory: app
